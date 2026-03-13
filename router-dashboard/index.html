@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Router Dashboard</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            padding: 20px;
+            text-align: center;
+        }
+        button {
+            background-color: var(--tg-theme-button-color, #3390ec);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<h2>Home Network Control</h2>
+<p>Tap below to toggle YouTube access across the house.</p>
+
+<button onclick="toggleYouTube()">Toggle YouTube</button>
+
+<script>
+    // 2. Initialize the Telegram Web App
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // Make it full screen
+
+    function toggleYouTube() {
+        // 3. Create the payload you want to send to your Python bot
+        const payload = {
+            action: "toggle_site",
+            target: "youtube"
+        };
+
+        // 4. Send the data back to the bot and close the Mini App
+        tg.sendData(JSON.stringify(payload));
+    }
+</script>
+</body>
+</html>
