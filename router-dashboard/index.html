@@ -7,46 +7,71 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         body {
-            font-family: sans-serif;
-            background-color: var(--tg-theme-bg-color, #ffffff);
-            color: var(--tg-theme-text-color, #000000);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #f4f4f9);
+            color: var(--tg-theme-text-color, #222);
             padding: 20px;
             text-align: center;
+        }
+        h2 { margin-bottom: 5px; }
+        .section-title {
+            text-align: left;
+            margin-top: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--tg-theme-hint-color, #888);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
         }
         button {
             background-color: var(--tg-theme-button-color, #3390ec);
             color: var(--tg-theme-button-text-color, #ffffff);
             border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            border-radius: 8px;
+            padding: 20px 10px;
+            font-size: 16px;
+            border-radius: 12px;
             cursor: pointer;
-            width: 100%;
-            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
         }
+        button:active { transform: scale(0.95); }
     </style>
 </head>
 <body>
-<h2>Home Network Control</h2>
-<p>Tap below to toggle YouTube access across the house.</p>
+    <h2>Home Network</h2>
+    <p>Tap a button to toggle internet access.</p>
+    
+    <div class="section-title">Websites</div>
+    <div class="grid">
+        <button onclick="toggleSite('youtube')">YouTube</button>
+        <button onclick="toggleSite('chess')">Chess.com</button>
+    </div>
 
-<button onclick="toggleYouTube()">Toggle YouTube</button>
+    <div class="section-title">Devices</div>
+    <div class="grid">
+        <button onclick="toggleDevice('nintendo')">Nintendo Switch</button>
+        <button onclick="toggleDevice('iPadAir')">iPad Air</button>
+        <button onclick="toggleDevice('livingRoomTV')">Living Room TV</button>
+        <button onclick="toggleDevice('chromeBook')">Chromebook</button>
+    </div>
 
-<script>
-    // 2. Initialize the Telegram Web App
-    const tg = window.Telegram.WebApp;
-    tg.expand(); // Make it full screen
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
 
-    function toggleYouTube() {
-        // 3. Create the payload you want to send to your Python bot
-        const payload = {
-            action: "toggle_site",
-            target: "youtube"
-        };
+        function toggleSite(siteId) {
+            const payload = { action: "toggle_site", target: siteId };
+            tg.sendData(JSON.stringify(payload));
+        }
 
-        // 4. Send the data back to the bot and close the Mini App
-        tg.sendData(JSON.stringify(payload));
-    }
-</script>
+        function toggleDevice(deviceId) {
+            const payload = { action: "toggle_device", target: deviceId };
+            tg.sendData(JSON.stringify(payload));
+        }
+    </script>
 </body>
 </html>
